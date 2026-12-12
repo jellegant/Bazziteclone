@@ -1,0 +1,14 @@
+[Unit]
+Description=Install Custom Flatpaks and Decky Plugins on First Boot
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/custom-first-boot-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/first-boot-apps.sh
+ExecStartPost=/usr/bin/touch /var/lib/custom-first-boot-done
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
