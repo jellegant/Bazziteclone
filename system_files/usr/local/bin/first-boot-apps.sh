@@ -28,7 +28,7 @@ flatpak override --system --filesystem=/run/media com.heroicgameslauncher.hgl
 PRIMARY_USER=$(id -nu 1000 || true)
 if [ -n "$PRIMARY_USER" ]; then
   su - "$PRIMARY_USER" -c "curl -L https://github.com | sh" || true
-  
+
   # Download the latest MAKO Decky plugin ZIP into ~/Downloads for easy 1-click install in Decky
   MAKO_ZIP_URL=$(curl -s https://github.com | jq -r '.assets[] | select(.name | endswith(".zip")) | .browser_download_url' | head -n 1)
   if [ -n "$MAKO_ZIP_URL" ]; then
