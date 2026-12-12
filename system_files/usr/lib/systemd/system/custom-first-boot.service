@@ -6,7 +6,7 @@ ConditionPathExists=!/var/lib/custom-first-boot-done
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/first-boot-apps.sh
+ExecStart=/usr/bin/first-boot-apps.sh
 ExecStartPost=/usr/bin/touch /var/lib/custom-first-boot-done
 RemainAfterExit=yes
 
