@@ -12,7 +12,7 @@ dnf5 install -y tmux
 systemctl enable podman.socket
 
 # Make the first-boot script executable
-chmod +x /usr/local/bin/first-boot-apps.sh
+chmod +x /usr/bin/first-boot-apps.sh
 
 # Download and install the latest MAKO Renderer Vulkan layer system-wide
 mkdir -p /tmp/mako
